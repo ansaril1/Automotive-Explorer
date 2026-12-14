@@ -1,0 +1,221 @@
+/* General Page Styling */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --background: #151515;
+    --surface: #222222;
+    --primary: #c62828;
+    --primary-hover: #e53935;
+    --text: #f5f5f5;
+    --muted: #aaaaaa;
+    --border: #3a3a3a;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    background-color: #1e1e1e;
+    border-bottom: 3px solid var(--primary);
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+header p {
+    color: var(--muted);
+}
+
+/* Main Content */
+main {
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+section {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+}
+
+section h2 {
+    color: var(--primary-hover);
+    margin-bottom: 15px;
+    font-size: 1.6rem;
+}
+
+section p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+/* Vehicle Search Form */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    background-color: #151515;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+input:focus {
+    outline: 2px solid var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 14px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+}
+
+button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+/* Search Status */
+#search-message {
+    margin-top: 15px;
+    margin-bottom: 0;
+    font-weight: bold;
+}
+
+/* Vehicle Results */
+#vehicle-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.vehicle-detail {
+    background-color: #181818;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 6px;
+    padding: 15px;
+}
+
+.vehicle-detail h3 {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.vehicle-detail p {
+    color: var(--text);
+    font-weight: bold;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Footer */
+footer {
+    background-color: #1e1e1e;
+    border-top: 2px solid var(--primary);
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 50px;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* Mobile Layout */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.9rem;
+    }
+
+    main {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    section {
+        padding: 20px;
+    }
+}
+/* Disabled Search Button */
+button:disabled {
+    background-color: #666666;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+/* Improved Vehicle Result Cards */
+.vehicle-detail {
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.vehicle-detail:hover {
+    transform: translateY(-3px);
+    border-left-color: var(--primary-hover);
+}
+
+#vehicle-results > p {
+    grid-column: 1 / -1;
+}
+
+/* Responsive Search Button */
+@media (max-width: 600px) {
+    button {
+        width: 100%;
+    }
+
+    header h1 {
+        font-size: 1.7rem;
+    }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
